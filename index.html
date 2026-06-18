@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted & Co. — Premium Wooden Serving Solutions</title>
+<meta name="description" content="Handcrafted wooden boards, bowls, and utensils for restaurants, cafes, and hotels. Custom engraving and bulk orders available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0e0d0b;
+    --white: #faf9f7;
+    --beige: #f0ebe2;
+    --beige-mid: #e3d9c8;
+    --wood: #c4956a;
+    --wood-dark: #8b5e3c;
+    --wood-light: #dfc5a0;
+    --gray: #6b6560;
+    --gray-light: #a09890;
+    --border: rgba(14,13,11,0.1);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --nav-h: 72px;
+    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    z-index: 100;
+    transition: background var(--transition), box-shadow var(--transition);
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(250,249,247,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--wood); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--black);
+    color: var(--white) !important;
+    opacity: 1 !important;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--wood-dark) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--black);
+    transition: var(--transition);
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: var(--white);
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--border);
+    z-index: 99;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .mobile-menu a {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.7;
+  }
+  .mobile-menu.open { display: flex; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    min-height: 680px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(14,13,11,0.78) 0%, rgba(14,13,11,0.35) 60%, transparent 100%),
+      url(homepagepic.png) center/cover no-repeat;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 680px;
+    padding: 0 5vw;
+    margin-left: max(5vw, calc((100vw - 1200px)/2));
+    opacity: 0;
+    transform: translateY(28px);
+    animation: fadeUp 1.1s 0.3s var(--transition) forwards;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--wood-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--wood-light);
+  }
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    font-weight: 300;
+    color: rgba(250,249,247,0.75);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--wood);
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background var(--transition), transform 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--wood-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--black);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1px solid var(--black);
+    transition: background var(--transition), color 0.2s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--black); color: var(--white); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,249,247,0.5);
+    animation: fadeUp 1s 1.2s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: rgba(250,249,247,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--wood-light);
+    animation: scrollDown 1.8s 1.5s ease-in-out infinite;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 5vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wood);
+    margin-bottom: 1.25rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--wood);
+  }
+  .section-h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+  }
+  .section-lead {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.75;
+    max-width: 600px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--beige); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+    background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop') center/cover;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 55%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 6px solid var(--beige);
+    border-radius: 2px;
+    background: url('https://images.unsplash.com/photo-1609167842280-8e48e59c9a74?w=600&q=80&auto=format&fit=crop') center/cover;
+  }
+  .about-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin: 2.5rem 0;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--beige-mid);
+    border-bottom: 1px solid var(--beige-mid);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--wood-dark);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--white); }
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--beige-mid);
+    border: 1.5px solid var(--beige-mid);
+  }
+  .product-card {
+    background: var(--white);
+    padding: 0;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover .product-img { transform: scale(1.04); }
+  .product-img-wrap {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--transition);
+    display: block;
+  }
+  .product-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .product-name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .product-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .product-tag {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wood);
+  }
+  .bulk-note {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--gray);
+    padding: 1rem;
+    border: 1px solid var(--beige-mid);
+    border-radius: 2px;
+    background: var(--beige);
+  }
+  .bulk-note strong { color: var(--black); }
+
+  /* Unsplash-sourced product backgrounds */
+  .img-pizza   { background: url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80&auto=format&fit=crop') center/cover; }
+  .img-serving { background: url(servingpic.PNG) center/cover; }
+  .img-bowls   { background: url(bowlpic.PNG) center/cover; }
+  .img-cutting { background: url(cuttingboardpic.PNG) center/cover; }
+  .img-utensils{ background: url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80&auto=format&fit=crop') center/cover; }
+  .img-table   { background: url(barcoderpic.PNG) center/cover; }
+
+  /* ── CUSTOMIZATION ── */
+  #customization { background: var(--black); color: var(--white); }
+  #customization .section-tag { color: var(--wood-light); }
+  #customization .section-tag::before { background: var(--wood-light); }
+  #customization .section-h2 { color: var(--white); }
+  #customization .section-lead { color: rgba(250,249,247,0.6); max-width: 520px; }
+  .custom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .custom-img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: url(custompic.PNG) center/cover;
+    position: relative;
+    overflow: hidden;
+  }
+  .custom-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(196,149,106,0.15), transparent);
+  }
+  .custom-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .custom-step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--wood);
+    line-height: 1;
+    padding-top: 0.1rem;
+  }
+  .step-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+  }
+  .step-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(250,249,247,0.55);
+    line-height: 1.65;
+  }
+  .custom-cta { margin-top: 2.5rem; }
+
+  /* ── WHY US ── */
+  #why { background: var(--beige); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .why-item {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--beige-mid);
+    align-items: flex-start;
+    transition: var(--transition);
+  }
+  .why-item:first-child { padding-top: 0; }
+  .why-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    border-radius: 2px;
+    color: var(--wood);
+    font-size: 1rem;
+  }
+  .why-text-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .why-text-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .why-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80&auto=format&fit=crop') center/cover;
+    border-radius: 2px;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--white); padding-bottom: 4rem; }
+  .gallery-intro { margin-bottom: 3rem; }
+  .gallery-masonry {
+    columns: 3;
+    gap: 1rem;
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 2px;
+    display: block;
+  }
+  .gallery-item div {
+    width: 100%;
+    transition: transform 0.6s var(--transition);
+    display: block;
+  }
+  .gallery-item:hover div { transform: scale(1.03); }
+  .g1 { aspect-ratio: 4/3; background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g2 { aspect-ratio: 3/4; background: url('https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g3 { aspect-ratio: 1; background: url('https://images.unsplash.com/photo-1516100882582-96c3a05fe590?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g4 { aspect-ratio: 4/3; background: url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g5 { aspect-ratio: 3/4; background: url('https://images.unsplash.com/photo-1496412705862-e0088f16f791?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g6 { aspect-ratio: 1; background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g7 { aspect-ratio: 4/3; background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g8 { aspect-ratio: 3/5; background: url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80&auto=format&fit=crop') center/cover; }
+  .g9 { aspect-ratio: 4/3; background: url('https://images.unsplash.com/photo-1606914501449-5a96b6ce24ca?w=600&q=80&auto=format&fit=crop') center/cover; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--beige); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-info { padding-top: 0.5rem; }
+  .contact-detail {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .contact-detail-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--wood);
+    border-radius: 2px;
+    color: var(--white);
+    font-size: 0.9rem;
+  }
+  .contact-detail-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--gray);
+    font-weight: 300;
+  }
+  .contact-detail-text strong { display: block; color: var(--black); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .form-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 2px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; }
+  .form-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--beige-mid);
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--wood); }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .form-submit { width: 100%; margin-top: 0.5rem; font-family: var(--sans); }
+  .form-note { margin-top: 0.75rem; font-size: 0.78rem; color: var(--gray-light); text-align: center; }
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--wood-dark);
+    font-family: var(--serif);
+    font-size: 1.2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 4rem 5vw 2.5rem;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(250,249,247,0.1);
+  }
+  .footer-brand-logo {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .footer-brand-logo span { color: var(--wood); }
+  .footer-tagline {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(250,249,247,0.45);
+    line-height: 1.65;
+    max-width: 260px;
+  }
+  .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(250,249,247,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(250,249,247,0.5);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { border-color: var(--wood); color: var(--wood); }
+  .footer-col-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,249,247,0.4);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-col ul a {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(250,249,247,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-contact-item {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(250,249,247,0.6);
+    line-height: 1.5;
+    margin-bottom: 0.6rem;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.75rem;
+    font-size: 0.78rem;
+    color: rgba(250,249,247,0.3);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollDown {
+    0% { top: -100%; }
+    50% { top: 0%; }
+    100% { top: 100%; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── DIVIDER ── */
+  .wood-divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--wood-light), var(--wood), var(--wood-dark), var(--wood), var(--wood-light));
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, nav .btn-primary { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .custom-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img-accent { display: none; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-masonry { columns: 2; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .custom-grid .custom-img { aspect-ratio: 3/2; }
+    .why-img { display: none; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 5rem 5vw; }
+    .products-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 1; }
+    .hero-content { margin-left: 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Crafted<span>&</span>Co.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#customization">Customization</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#customization" onclick="closeMenu()">Customization</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Handcrafted in Artisan Workshops</div>
+    <h1 class="hero-h1">Premium Wooden Serving Solutions for Restaurants & Cafes</h1>
+    <p class="hero-sub">Custom-crafted boards, bowls, and utensils designed to elevate your presentation — built for professional kitchens, ordered in bulk.</p>
+    <a href="#contact" class="btn-primary">Request a Quote</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-main"></div>
+        <div class="about-img-accent"></div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-h2">Rooted in Craft.<br>Built for the Industry.</h2>
+        <p class="section-lead">We are a family-owned workshop specializing in handcrafted wooden tableware, supplying restaurants, cafes, and hotels across the United States. Our pieces are made by skilled artisans in our production facility in Egypt — a region with deep traditions in woodworking and fine craftsmanship.</p>
+        <p style="margin-top:1rem; font-size:0.95rem; font-weight:300; color:var(--gray); line-height:1.75;">Every board, bowl, and utensil we produce is shaped, sanded, and finished by hand. We use sustainably sourced hardwoods selected for their density, grain character, and longevity under daily restaurant use. The result is tableware that performs as well as it looks.</p>
+        <div class="about-stats">
+          <div>
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Years in Production</span>
+          </div>
+          <div>
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Restaurant Partners</span>
+          </div>
+          <div>
+            <span class="stat-num">30+</span>
+            <span class="stat-label">States Served</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn-secondary">Work With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wood-divider"></div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="products-header reveal">
+      <div>
+        <div class="section-tag">Our Range</div>
+        <h2 class="section-h2">Products Made for<br>Professional Service</h2>
+      </div>
+      <p class="section-lead" style="max-width:340px; text-align:right;">Each category is available in standard sizes and fully customizable for your brand.</p>
+    </div>
+    <div class="products-grid reveal">
+      <div class="product-card">
+        <div class="product-img-wrap"><div class="product-img img-pizza"></div></div>
+        <div class="product-body">
+          <div class="product-name">Pizza Boards</div>
+          <div class="product-desc">Round and rectangular formats in dense hardwood. Thick enough for table-side service, easy to stack and store.</div>
+          <div class="product-tag">Bulk orders available</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><div class="product-img img-serving"></div></div>
+        <div class="product-body">
+          <div class="product-name">Serving &amp; Charcuterie Boards</div>
+          <div class="product-desc">Elegant boards ideal for cheese, charcuterie, and appetizer presentations. Available with integrated handles and juice grooves.</div>
+          <div class="product-tag">Bulk orders available</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><div class="product-img img-bowls"></div></div>
+        <div class="product-body">
+          <div class="product-name">Wooden Bowls</div>
+          <div class="product-desc">Hand-turned bowls in small, medium, and large formats — perfect for salads, dips, nuts, and tabletop snacks.</div>
+          <div class="product-tag">Bulk orders available</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><div class="product-img img-cutting"></div></div>
+        <div class="product-body">
+          <div class="product-name">Cutting Boards</div>
+          <div class="product-desc">Heavy-duty kitchen cutting boards in end-grain and edge-grain construction. Built to withstand commercial kitchen demands.</div>
+          <div class="product-tag">Bulk orders available</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><div class="product-img img-utensils"></div></div>
+        <div class="product-body">
+          <div class="product-name">Utensils</div>
+          <div class="product-desc">Spatulas, spoons, ladles, and tongs handcrafted for balance and durability. Smooth-finished and food-safe.</div>
+          <div class="product-tag">Bulk orders available</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap"><div class="product-img img-table"></div></div>
+        <div class="product-body">
+          <div class="product-name">Custom Collections</div>
+          <div class="product-desc">A curated set built around your menu and branding. We'll work with you to develop a cohesive table service in wood.</div>
+          <div class="product-tag">Request a consultation</div>
+        </div>
+      </div>
+    </div>
+    <div class="bulk-note reveal" style="margin-top:1.5rem;">
+      <strong>Bulk Pricing Available.</strong> All products can be ordered in bulk with tiered pricing. Minimum order quantities apply. <a href="#contact" style="color:var(--wood-dark);">Contact us for a quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMIZATION -->
+<section id="customization">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Custom Branding</div>
+      <h2 class="section-h2">Tailored to Your Brand</h2>
+      <p class="section-lead">We offer professional laser engraving and branding services on all products. Your logo, name, or custom design — burned into every piece with precision.</p>
+    </div>
+    <div class="custom-grid">
+      <div class="custom-img reveal"></div>
+      <div class="custom-steps reveal reveal-delay-1">
+        <div class="custom-step">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Send Us Your Design</div>
+            <div class="step-text">Share your logo or artwork in any standard format. Our team will optimize it for engraving and send a digital proof for your approval.</div>
+          </div>
+        </div>
+        <div class="custom-step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">We Engrave Every Piece</div>
+            <div class="step-text">Using precision laser engraving, your brand is etched into the wood with consistent depth and clarity across every unit in your order.</div>
+          </div>
+        </div>
+        <div class="custom-step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Delivered Ready to Serve</div>
+            <div class="step-text">Orders are carefully packaged and shipped to your location. Branded, finished, and ready for your guests on day one.</div>
+          </div>
+        </div>
+        <div class="custom-cta">
+          <a href="#contact" class="btn-primary">Inquire About Custom Orders</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="reveal">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-h2">Quality You Can<br>Depend On</h2>
+        <div class="why-list" style="margin-top:2rem;">
+          <div class="why-item">
+            <div class="why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            </div>
+            <div>
+              <div class="why-text-title">Premium Wood Quality</div>
+              <div class="why-text-desc">We source only dense, food-safe hardwoods — selected for grain, weight, and performance in daily service environments.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <div class="why-text-title">Durable &amp; Restaurant-Grade</div>
+              <div class="why-text-desc">Our products are finished to withstand the demands of commercial kitchens and daily service without warping or cracking.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+            </div>
+            <div>
+              <div class="why-text-title">Custom Branding Available</div>
+              <div class="why-text-desc">Laser engraving with your logo or design, applied consistently across your entire order. Setup included.</div>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+            </div>
+            <div>
+              <div class="why-text-title">Competitive Bulk Pricing</div>
+              <div class="why-text-desc">Tiered pricing for bulk orders. The more you order, the better the rate — with no compromise on quality or finish.</div>
+            </div>
+          </div>
+          <div class="why-item" style="border-bottom:none;">
+            <div class="why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <div>
+              <div class="why-text-title">Reliable Supply &amp; Reorders</div>
+              <div class="why-text-desc">Consistent production capacity and straightforward reorder process. When you need more, we're ready.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-img reveal reveal-delay-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="gallery-intro reveal">
+      <div class="section-tag">In the Field</div>
+      <h2 class="section-h2">Products in Real Settings</h2>
+    </div>
+    <div class="gallery-masonry reveal">
+      <div class="gallery-item"><div class="g1"></div></div>
+      <div class="gallery-item"><div class="g2"></div></div>
+      <div class="gallery-item"><div class="g3"></div></div>
+      <div class="gallery-item"><div class="g4"></div></div>
+      <div class="gallery-item"><div class="g5"></div></div>
+      <div class="gallery-item"><div class="g6"></div></div>
+      <div class="gallery-item"><div class="g7"></div></div>
+      <div class="gallery-item"><div class="g8"></div></div>
+      <div class="gallery-item"><div class="g9"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-h2">Ready to Elevate<br>Your Presentation?</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p class="section-lead" style="margin-bottom:2.5rem;">Tell us about your business, the products you're interested in, and your order size. We'll get back to you within one business day with pricing and lead times.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            hello@craftedandco.com
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.68 19.79 19.79 0 01.07 1.05 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Phone</strong>
+            +1 (800) 555-0190
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Operations</strong>
+            USA-based sales & logistics<br>Production in Cairo, Egypt
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Response Time</strong>
+            Within 1 business day
+          </div>
+        </div>
+      </div>
+      <div class="form-card reveal reveal-delay-1">
+        <form id="quoteForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Jane bagy" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="business">Business Name</label>
+              <input class="form-input" type="text" id="business" name="business" placeholder="The Oak Table" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="jane@restaurant.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Tell Us About Your Needs</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Products you're interested in, estimated quantities, any customization requirements..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Get a Custom Quote</button>
+          <div class="form-note">No commitment required. We'll reach out with pricing within 24 hours.</div>
+        </form>
+        <div id="form-success">
+          <p style="font-size:1.5rem; margin-bottom:0.5rem;">Thank you.</p>
+          <p style="font-size:0.95rem; font-family:var(--sans); color:var(--gray); font-weight:300;">We've received your inquiry and will be in touch within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-brand-logo">Crafted<span>&</span>Co.</span>
+        <p class="footer-tagline">Premium handcrafted wooden tableware for restaurants, cafes, and hotels across the United States. Made with care, built to last.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Pinterest">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.852 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.132-1.867 3.132-4.561 0-2.387-1.715-4.056-4.163-4.056-2.834 0-4.498 2.126-4.498 4.322 0 .856.33 1.772.741 2.273a.3.3 0 01.069.286c-.076.314-.244.995-.277 1.134-.045.183-.15.222-.345.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Products</div>
+        <ul>
+          <li><a href="#products">Pizza Boards</a></li>
+          <li><a href="#products">Serving Boards</a></li>
+          <li><a href="#products">Wooden Bowls</a></li>
+          <li><a href="#products">Cutting Boards</a></li>
+          <li><a href="#products">Utensils</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#customization">Customization</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">hello@craftedandco.com</div>
+        <div class="footer-contact-item">+1 (800) 555-0190</div>
+        <div class="footer-contact-item" style="margin-top:0.75rem;">USA Operations<br>Production: Cairo, Egypt</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Crafted & Co. All rights reserved.</span>
+      <span>Premium Wooden Serving Solutions · Made with Craft</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('quoteForm').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
